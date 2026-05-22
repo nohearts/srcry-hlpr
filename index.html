@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111318">
+    <title>Sorcery Helper</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="controls" aria-label="Game controls">
+        <details class="player-menu">
+          <summary aria-label="Choose player count">
+            <span id="playerCountLabel">2P</span>
+          </summary>
+          <div class="segmented" role="group" aria-label="Player count">
+            <button type="button" class="segment" data-action="players" data-count="1">1</button>
+            <button type="button" class="segment is-active" data-action="players" data-count="2">2</button>
+            <button type="button" class="segment" data-action="players" data-count="3">3</button>
+            <button type="button" class="segment" data-action="players" data-count="4">4</button>
+          </div>
+        </details>
+        <div class="quick-actions">
+          <button class="round-action reset-action" type="button" data-action="reset" aria-label="Reset game" title="Reset game">
+            <span aria-hidden="true"></span>
+          </button>
+          <button class="round-action dice-button" type="button" data-action="randomize" aria-label="Randomize first player" title="Randomize first player">
+            <span class="die" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="first-result is-empty" id="firstResult" aria-live="polite"></section>
+
+      <section class="players" id="players" aria-label="Player trackers"></section>
+    </main>
+
+    <template id="playerTemplate">
+      <article class="player-card">
+        <div class="player-header">
+          <input class="player-name" type="text" maxlength="18" aria-label="Player name">
+          <span class="status-pill">Alive</span>
+        </div>
+
+        <div class="life-panel tap-surface">
+          <button class="tap-zone tap-down" type="button" data-stat="life" data-delta="-1" aria-label="Decrease life">
+            <span class="sr-only">Decrease life</span>
+          </button>
+          <div class="primary-stat" aria-hidden="true">
+            <span class="stat-label">Life</span>
+            <strong class="life-value">20</strong>
+          </div>
+          <button class="tap-zone tap-up" type="button" data-stat="life" data-delta="1" aria-label="Increase life">
+            <span class="sr-only">Increase life</span>
+          </button>
+        </div>
+
+        <div class="stat-row tap-surface">
+          <button class="tap-zone tap-down" type="button" data-stat="mana" data-delta="-1" aria-label="Decrease mana">
+            <span class="sr-only">Decrease mana</span>
+          </button>
+          <div class="stat-content" aria-hidden="true">
+            <span class="mana-symbol"></span>
+            <strong class="mana-value">0</strong>
+          </div>
+          <button class="tap-zone tap-up" type="button" data-stat="mana" data-delta="1" aria-label="Increase mana">
+            <span class="sr-only">Increase mana</span>
+          </button>
+        </div>
+
+        <div class="thresholds" aria-label="Element thresholds">
+          <div class="threshold fire tap-surface">
+            <button class="tap-zone tap-down" type="button" data-stat="fire" data-delta="-1" aria-label="Decrease fire threshold">
+              <span class="sr-only">Decrease fire threshold</span>
+            </button>
+            <div class="threshold-content" aria-hidden="true">
+              <span class="element-symbol">&#x1F702;&#xFE0E;</span>
+              <strong class="fire-value">0</strong>
+            </div>
+            <button class="tap-zone tap-up" type="button" data-stat="fire" data-delta="1" aria-label="Increase fire threshold">
+              <span class="sr-only">Increase fire threshold</span>
+            </button>
+          </div>
+          <div class="threshold water tap-surface">
+            <button class="tap-zone tap-down" type="button" data-stat="water" data-delta="-1" aria-label="Decrease water threshold">
+              <span class="sr-only">Decrease water threshold</span>
+            </button>
+            <div class="threshold-content" aria-hidden="true">
+              <span class="element-symbol">&#x1F704;&#xFE0E;</span>
+              <strong class="water-value">0</strong>
+            </div>
+            <button class="tap-zone tap-up" type="button" data-stat="water" data-delta="1" aria-label="Increase water threshold">
+              <span class="sr-only">Increase water threshold</span>
+            </button>
+          </div>
+          <div class="threshold earth tap-surface">
+            <button class="tap-zone tap-down" type="button" data-stat="earth" data-delta="-1" aria-label="Decrease earth threshold">
+              <span class="sr-only">Decrease earth threshold</span>
+            </button>
+            <div class="threshold-content" aria-hidden="true">
+              <span class="element-symbol">&#x1F703;&#xFE0E;</span>
+              <strong class="earth-value">0</strong>
+            </div>
+            <button class="tap-zone tap-up" type="button" data-stat="earth" data-delta="1" aria-label="Increase earth threshold">
+              <span class="sr-only">Increase earth threshold</span>
+            </button>
+          </div>
+          <div class="threshold air tap-surface">
+            <button class="tap-zone tap-down" type="button" data-stat="air" data-delta="-1" aria-label="Decrease air threshold">
+              <span class="sr-only">Decrease air threshold</span>
+            </button>
+            <div class="threshold-content" aria-hidden="true">
+              <span class="element-symbol">&#x1F701;&#xFE0E;</span>
+              <strong class="air-value">0</strong>
+            </div>
+            <button class="tap-zone tap-up" type="button" data-stat="air" data-delta="1" aria-label="Increase air threshold">
+              <span class="sr-only">Increase air threshold</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
